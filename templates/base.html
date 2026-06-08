@@ -1,0 +1,40 @@
+<head>
+    <title>K-pop Trading</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+
+  <div class="nav-left">
+
+    <a href="/" class="brand">
+      <img src="{{ url_for('static', filename='K-Trade_Words.png') }}" class="nav-logo">
+    </a>
+
+    {% if session.get('username') %}
+      <a href="/mycards">My Cards</a>
+      <a href="/search">Search</a>
+      <a href="/matches">Matches</a>
+      <a href="/inbox">Inbox</a>
+      <a href="/logout">Logout</a>
+    {% else %}
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    {% endif %}
+
+  </div>
+
+  {% if session.get('username') %}
+    <div class="nav-right">
+      👤 {{ session['username'] }}
+    </div>
+  {% endif %}
+
+</nav>
+
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+
+</body>

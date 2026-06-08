@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-section">
+  <div class="hero-text">
+    <h1>Find your next photocard trade.</h1>
+    <p>Catalog, post, and match K-pop photocards in one place.</p>
+
+    <div class="hero-buttons">
+      {% if session.get('username') %}
+        <a href="/mycards"><button>Start Trading</button></a>
+        <a href="/search"><button class="secondary-btn">Browse Photocards</button></a>
+      {% else %}
+        <a href="/register"><button>Start Trading</button></a>
+        <a href="/search"><button class="secondary-btn">Browse Photocards</button></a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="hero-preview">
+    <h3>Example Trade</h3>
+
+    <div class="preview-trade">
+      <div class="mini-card">
+        <img src="{{ url_for('static', filename='images/bts_jungkook_butter_creamver.jpg') }}" alt="Photocard">
+        <p><b>Jungkook</b><br>BTS · Butter</p>
+      </div>
+
+      <div class="preview-arrow">⇄</div>
+
+      <div class="mini-card">
+        <img src="{{ url_for('static', filename='/images/bts_v_proof_standard.jpg') }}" alt="Photocard">
+        <p><b>V</b><br>BTS · Butter</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feature-row">
+  <div class="feature-card">
+    <h3>Search by tags</h3>
+    <p>Find cards by group, member, album, and version.</p>
+  </div>
+
+  <div class="feature-card">
+    <h3>Post your trades</h3>
+    <p>Share what you have and what you want.</p>
+  </div>
+
+  <div class="feature-card">
+    <h3>Match with collectors</h3>
+    <p>See when another user wants your card.</p>
+  </div>
+</div>
+
+{% endblock %}

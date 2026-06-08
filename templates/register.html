@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Register' if 'register' in request.path else 'Login' }}</h2>
+<form method="POST">
+    Username: <input type="text" name="username"><br>
+    Password: <input type="password" name="password"><br>
+    <input type="submit" value="{{ 'Register' if 'register' in request.path else 'Login' }}">
+</form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Message {{ receiver[1] }}</h2>
+
+  <form method="POST">
+    <label>Message</label>
+    <textarea name="body" required placeholder="Write your reply..."></textarea>
+
+    <br><br>
+
+    <button type="submit">Send Message</button>
+  </form>
+</div>
+
+{% endblock %}

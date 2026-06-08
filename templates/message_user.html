@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Message {{ trade[2] }}</h2>
+
+  <p>
+    About:
+    <b>{{ trade[3] }} - {{ trade[4] }} - {{ trade[5] }} - {{ trade[6] }}</b>
+  </p>
+
+  <form method="POST">
+    <label>Message</label>
+    <textarea name="body" required placeholder="Hi! I'm interested in this trade."></textarea>
+
+    <br><br>
+
+    <button type="submit">Send Message</button>
+  </form>
+</div>
+
+{% endblock %}

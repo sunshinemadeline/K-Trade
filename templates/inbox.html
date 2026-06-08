@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div id="flash-container">
+  {% if request.args.get('sent') == '1' %}
+    <div class="flash-message success-message">
+      Message sent!
+    </div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Inbox</h2>
+
+  {% if messages|length == 0 %}
+    <p>You do not have any messages yet.</p>
+  {% else %}
+    {% for m in messages %}
+      <div class="trade-post">
+        <p><b>From:</b> {{ m[1] }}</p>
+
+        <p>{{ m[3] }}</p>
+
+        {% if m[5] %}
+            <p>
+            <b>About:</b>
+            {{ m[5] }} - {{ m[6] }} - {{ m[7] }} - {{ m[8] }}
+            </p>
+        {% endif %}
+
+        <small>{{ m[4] }}</small>
+
+        <br><br>
+
+        <a href="{{ url_for('reply_user', receiver_id=m[2]) }}">
+            <button type="button">Message Back</button>
+        </a>
+        </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+<script>
+  window.addEventListener("load", function() {
+    const messages = document.querySelectorAll(".flash-message");
+
+    messages.forEach(msg => {
+      setTimeout(() => {
+        msg.classList.add("flash-hide");
+
+        setTimeout(() => {
+          msg.remove();
+        }, 500);
+      }, 5000);
+    });
+  });
+</script>
+
+{% endblock %}

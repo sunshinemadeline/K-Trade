@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Photocard Details</h2>
+
+  <div class="trade-grid">
+    <div class="photo-side">
+      <img src="{{ url_for('static', filename=card[5]) }}" class="pc-image">
+      <p>
+        <b>{{ card[1] }}</b><br>
+        {{ card[2] }}<br>
+        {{ card[3] }}<br>
+        {{ card[4] }}
+      </p>
+
+      {% if session.get('username') %}
+        <div class="result-actions">
+          <a href="{{ url_for('mycards', have_id=card[0]) }}#trade-form">
+            <button type="button">I Have This</button>
+          </a>
+          <a href="{{ url_for('mycards', want_id=card[0]) }}#trade-form">
+            <button type="button">I Want This</button>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Trade Posts For This Card</h3>
+
+  {% if posts|length == 0 %}
+    <p>No one has posted this card yet.</p>
+  {% else %}
+    {% for p in posts %}
+      <div class="trade-post">
+        <p><b>{{ p[1] }}</b> has this card and wants:</p>
+
+        <div class="trade-grid">
+          <div class="photo-side">
+            <img src="{{ url_for('static', filename=p[6]) }}" class="pc-image">
+            <p>
+              <b>{{ p[2] }}</b><br>
+              {{ p[3] }}<br>
+              {{ p[4] }}<br>
+              {{ p[5] }}
+            </p>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+{% endblock %}

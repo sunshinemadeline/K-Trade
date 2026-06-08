@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Matches</h2>
+
+  {% if matches|length == 0 %}
+    <p>No exact matches yet.</p>
+  {% else %}
+    {% for m in matches %}
+      <div class="match-post">
+        <h3>Match with {{ m[0] }}</h3>
+
+        <div class="trade-grid">
+
+          <div class="photo-side">
+            <p><b>They have</b></p>
+            <img src="{{ url_for('static', filename=m[6]) }}" class="pc-image">
+            <p>
+              {{ m[2] }}<br>
+              {{ m[3] }}<br>
+              {{ m[4] }}<br>
+              {{ m[5] }}
+            </p>
+          </div>
+
+          <div class="trade-arrow">⇄</div>
+
+          <div class="photo-side">
+            <p><b>You have</b></p>
+            <img src="{{ url_for('static', filename=m[16]) }}" class="pc-image">
+            <p>
+              {{ m[12] }}<br>
+              {{ m[13] }}<br>
+              {{ m[14] }}<br>
+              {{ m[15] }}
+            </p>
+          </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 15px;">
+          <a href="{{ url_for('message_user', trade_id=m[1]) }}">
+            <button type="button">Message {{ m[0] }}</button>
+          </a>
+        </div>
+
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+{% endblock %}

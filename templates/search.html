@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Search Photocards</h2>
+
+  <form method="GET" class="filter-form">
+  <label>Group</label>
+  <select name="group_name" onchange="this.form.submit()">
+    <option value="">All Groups</option>
+    {% for group in groups %}
+      <option value="{{ group }}" {% if selected_group == group %}selected{% endif %}>
+        {{ group }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <label>Member</label>
+  <select name="member_name" onchange="this.form.submit()">
+    <option value="">All Members</option>
+    {% for member in members %}
+      <option value="{{ member }}" {% if selected_member == member %}selected{% endif %}>
+        {{ member }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <label>Album</label>
+  <select name="album" onchange="this.form.submit()">
+    <option value="">All Albums</option>
+    {% for album in albums %}
+      <option value="{{ album }}" {% if selected_album == album %}selected{% endif %}>
+        {{ album }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <label>Card Type</label>
+  <select name="card_type" onchange="this.form.submit()">
+    <option value="">All Card Types</option>
+    {% for ct in card_types %}
+      <option value="{{ ct }}" {% if selected_card_type == ct %}selected{% endif %}>
+        {{ ct }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <br><br>
+  <a href="/search"><button type="button">Clear Filters</button></a>
+</form>
+</div>
+
+<div class="card">
+  <h3>Results</h3>
+
+  {% if results|length == 0 %}
+    <p>No photocards found for these filters.</p>
+  {% else %}
+    <div class="trade-grid">
+  {% for r in results %}
+    <div class="photo-side">
+
+    <a href="{{ url_for('card_detail', card_id=r[0]) }}">
+      <img src="{{ url_for('static', filename=r[5]) }}" class="pc-image">
+    </a>
+
+    <p>
+      <a href="{{ url_for('card_detail', card_id=r[0]) }}" class="card-link">
+        <b>{{ r[1] }}</b><br>
+        {{ r[2] }}<br>
+        {{ r[3] }}<br>
+        {{ r[4] }}
+      </a>
+    </p>
+
+      {% if session.get('username') %}
+        <div class="result-actions">
+          <a href="{{ url_for('mycards', have_id=r[0]) }}">
+            <button type="button">I Have This</button>
+          </a>
+
+          <a href="{{ url_for('mycards', want_id=r[0]) }}">
+            <button type="button">I Want This</button>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+  {% endif %}
+</div>
+
+{% endblock %}

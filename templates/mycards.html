@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="flash-container">
+  {% if request.args.get('added') == '1' %}
+    <div class="card message flash-message success-message">
+      Trade post added successfully!
+    </div>
+  {% endif %}
+
+  {% if request.args.get('duplicate') == '1' %}
+    <div class="card message flash-message error-message">
+      You already posted that exact trade.
+    </div>
+  {% endif %}
+
+  {% if request.args.get('samecard') == '1' %}
+    <div class="card message flash-message error-message">
+      Your “have” and “want” card can’t be the same.
+    </div>
+  {% endif %}
+</div>
+
+<div class="card" id="top-posts">
+  <h3>Your Trade Posts</h3>
+
+  <div class="trade-grid">
+  {% for c in usercards %}
+    <div class="trade-post">
+      <div class="photo-side">
+        <p><b>Have</b></p>
+        <img src="{{ url_for('static', filename=c[5]) }}" class="pc-image">
+        <p>{{ c[1] }}<br>{{ c[2] }}<br>{{ c[3] }}<br>{{ c[4] }}</p>
+      </div>
+
+      <div class="trade-arrow">⇄</div>
+
+      <div class="photo-side">
+        <p><b>Want</b></p>
+        <img src="{{ url_for('static', filename=c[10]) }}" class="pc-image">
+        <p>{{ c[6] }}<br>{{ c[7] }}<br>{{ c[8] }}<br>{{ c[9] }}</p>
+      </div>
+
+      <div style="width: 100%; text-align: center; margin-top: 15px;">
+        <form method="POST" action="{{ url_for('delete_trade', trade_id=c[0]) }}">
+          <button type="submit">Delete Post</button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+</div>
+
+<div class="card" id="trade-form">
+  <h2>Create New Post</h2>
+
+  <form method="GET" class="filter-form">
+    <h3>Filter "I Have"</h3>
+
+    <label>Group</label>
+    <select name="have_group" onchange="this.form.submit()">
+      <option value="">All Groups</option>
+      {% for group in have_groups %}
+        <option value="{{ group }}" {% if have_group == group %}selected{% endif %}>
+          {{ group }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label>Member</label>
+    <select name="have_member" onchange="this.form.submit()">
+      <option value="">All Members</option>
+      {% for member in have_members %}
+        <option value="{{ member }}" {% if have_member == member %}selected{% endif %}>
+          {{ member }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label>Album</label>
+    <select name="have_album" onchange="this.form.submit()">
+      <option value="">All Albums</option>
+      {% for album in have_albums %}
+        <option value="{{ album }}" {% if have_album == album %}selected{% endif %}>
+          {{ album }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <h3>Filter "I Want"</h3>
+
+    <label>Group</label>
+    <select name="want_group" onchange="this.form.submit()">
+      <option value="">All Groups</option>
+      {% for group in want_groups %}
+        <option value="{{ group }}" {% if want_group == group %}selected{% endif %}>
+          {{ group }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label>Member</label>
+    <select name="want_member" onchange="this.form.submit()">
+      <option value="">All Members</option>
+      {% for member in want_members %}
+        <option value="{{ member }}" {% if want_member == member %}selected{% endif %}>
+          {{ member }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label>Album</label>
+    <select name="want_album" onchange="this.form.submit()">
+      <option value="">All Albums</option>
+      {% for album in want_albums %}
+        <option value="{{ album }}" {% if want_album == album %}selected{% endif %}>
+          {{ album }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <br><br>
+    <button type="submit">Apply Trade Filters</button>
+    <a href="/mycards#trade-form"><button type="button">Clear</button></a>
+  </form>
+
+  <hr style="margin: 25px 0;">
+
+  <form method="POST">
+    <label>I have:</label>
+    <select name="photocard_id" id="haveSelect" onchange="updatePreview('haveSelect', 'haveImage', 'haveText')">
+      {% for card in have_cards %}
+        <option
+          value="{{ card[0] }}"
+          data-image="{{ url_for('static', filename=card[5]) }}"
+          data-label="{{ card[1] }} - {{ card[2] }} - {{ card[3] }} - {{ card[4] }}"
+          {% if preselected_have|int == card[0] %}selected{% endif %}
+        >
+          {{ card[1] }} - {{ card[2] }} - {{ card[3] }} - {{ card[4] }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <div class="preview-box">
+      <img id="haveImage" class="pc-image" src="" alt="Have preview">
+      <p id="haveText"></p>
+    </div>
+
+    <br>
+
+    <label>I want:</label>
+    <select name="wanted_photocard_id" id="wantSelect" onchange="updatePreview('wantSelect', 'wantImage', 'wantText')">
+      {% for card in want_cards %}
+        <option
+          value="{{ card[0] }}"
+          data-image="{{ url_for('static', filename=card[5]) }}"
+          data-label="{{ card[1] }} - {{ card[2] }} - {{ card[3] }} - {{ card[4] }}"
+          {% if preselected_want|int == card[0] %}selected{% endif %}
+        >
+          {{ card[1] }} - {{ card[2] }} - {{ card[3] }} - {{ card[4] }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <div class="preview-box">
+      <img id="wantImage" class="pc-image" src="" alt="Want preview">
+      <p id="wantText"></p>
+    </div>
+
+    <br>
+    <button type="submit">Add Trade Post</button>
+  </form>
+</div>
+
+<script>
+  function updatePreview(selectId, imageId, textId) {
+    const select = document.getElementById(selectId);
+
+    if (!select || select.options.length === 0) {
+      document.getElementById(imageId).src = "";
+      document.getElementById(textId).textContent = "No cards match these filters.";
+      return;
+    }
+
+    const selected = select.options[select.selectedIndex];
+    document.getElementById(imageId).src = selected.dataset.image;
+    document.getElementById(textId).textContent = selected.dataset.label;
+  }
+
+  window.onload = function() {
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("added") === "1") {
+      const top = document.getElementById("top-posts");
+      if (top) {
+        top.scrollIntoView({ behavior: "smooth" });
+        top.classList.add("highlight");
+      }
+    }
+
+    // keep your preview working too
+    updatePreview('haveSelect', 'haveImage', 'haveText');
+    updatePreview('wantSelect', 'wantImage', 'wantText');
+  };
+
+  window.addEventListener("load", function() {
+    const messages = document.querySelectorAll(".flash-message");
+
+    messages.forEach(msg => {
+      setTimeout(() => {
+        msg.classList.add("flash-hide");
+
+        setTimeout(() => {
+          msg.remove();
+        }, 500);
+      }, 5000);
+    });
+  });
+</script>
+
+{% endblock %}
